@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eleições Municipais 2024 — Teresina PI</title>
+  <style>
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --surface2: #1a2236;
+      --border: #1e2d45;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #475569;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 24px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,.15);
+      border: 1px solid rgba(59,130,246,.3);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(22px, 4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #f1f5f9 30%, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 40px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── HERO CARDS ── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .hero-card:hover { transform: translateY(-2px); border-color: #2d3f5e; }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .hero-card.blue::before  { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+    .hero-card.green::before { background: linear-gradient(90deg, var(--accent-green), #34d399); }
+    .hero-card.amber::before { background: linear-gradient(90deg, var(--accent-amber), #fb923c); }
+
+    .hero-card .icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card.blue  .icon { background: rgba(59,130,246,.15); }
+    .hero-card.green .icon { background: rgba(16,185,129,.15); }
+    .hero-card.amber .icon { background: rgba(245,158,11,.15); }
+
+    .hero-card .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-card .name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-card .votes {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-bottom: 4px;
+    }
+
+    .hero-card.blue  .votes { color: var(--accent-blue); }
+    .hero-card.green .votes { color: var(--accent-green); }
+    .hero-card.amber .votes { color: var(--accent-amber); }
+
+    .hero-card .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .party-chip {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 10px;
+      letter-spacing: .04em;
+    }
+
+    /* ── PARTY BAR CHART ── */
+    .party-bars { display: flex; flex-direction: column; gap: 12px; }
+
+    .party-row { display: flex; align-items: center; gap: 12px; }
+
+    .party-row .party-name {
+      width: 180px;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .party-row .bar-wrap {
+      flex: 1;
+      background: rgba(255,255,255,.04);
+      border-radius: 4px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .party-row .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+      transition: width .6s cubic-bezier(.4,0,.2,1);
+    }
+
+    .party-row .bar-fill.top { background: linear-gradient(90deg, #f59e0b, #fb923c); }
+
+    .party-row .party-votes {
+      width: 80px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .party-row .party-pct {
+      width: 44px;
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* ── CANDIDATE TABLE ── */
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .cand-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .cand-card:hover { transform: translateY(-2px); border-color: #2d3f5e; }
+
+    .cand-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
+    .cand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge.eleito {
+      background: rgba(16,185,129,.15);
+      border: 1px solid rgba(16,185,129,.3);
+      color: #34d399;
+    }
+
+    .status-badge.suplente {
+      background: rgba(245,158,11,.12);
+      border: 1px solid rgba(245,158,11,.3);
+      color: #fbbf24;
+    }
+
+    .cand-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-pill span { font-weight: 700; color: var(--text); }
+
+    .cand-votes-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .cand-votes-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-blue);
+      letter-spacing: -.03em;
+    }
+
+    .cand-votes-label { font-size: 13px; color: var(--text-muted); }
+
+    /* ── SEARCH ── */
+    .search-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .search-bar-wrap {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px 14px 48px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    #searchInput::placeholder { color: var(--text-dim); }
+
+    #searchInput:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+
+    #searchResults { display: flex; flex-direction: column; gap: 8px; }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      transition: border-color .15s;
+    }
+
+    .search-result-item:hover { border-color: #2d3f5e; }
+
+    .search-result-item .sr-left { flex: 1; min-width: 0; }
+
+    .search-result-item .sr-num {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .search-result-item .sr-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-result-item .sr-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .sr-votes {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .search-empty {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .search-hint {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    /* ── HIGHLIGHT ── */
+    mark {
+      background: rgba(245,158,11,.25);
+      color: var(--accent-amber);
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 20px 0;
+      color: var(--text-dim);
+      font-size: 12px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .candidates-grid { grid-template-columns: 1fr; }
+      .party-row .party-name { width: 120px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">🗳️ Resultado Oficial · 1º Turno</div>
+  <h1>Eleições Municipais 2024</h1>
+  <p>Teresina · Piauí &nbsp;·&nbsp; 6 de outubro de 2024 &nbsp;·&nbsp; Totalização: 22/10/2024 às 14:08</p>
+</header>
+
+<div class="container">
+
+  <!-- ── DESTAQUES ── -->
+  <p class="section-title">Destaques do pleito</p>
+
+  <div class="hero-grid">
+
+    <!-- Prefeito mais votado -->
+    <div class="hero-card blue">
+      <div class="icon">🏛️</div>
+      <div class="label">Prefeito Eleito</div>
+      <div class="name">Silvio Mendes de Oliveira Filho</div>
+      <div class="votes">239.848</div>
+      <div class="sub">52,19 % dos votos válidos</div>
+      <div class="party-chip">44 · UNIÃO BRASIL</div>
+    </div>
+
+    <!-- Vereador mais votado -->
+    <div class="hero-card green">
+      <div class="icon">⭐</div>
+      <div class="label">Vereador Mais Votado</div>
+      <div class="name">Eduardo da Silva Oliveira</div>
+      <div class="votes">9.233</div>
+      <div class="sub">1º lugar · Eleito por QP</div>
+      <div class="party-chip">55 · PSD</div>
+    </div>
+
+    <!-- Partido mais votado -->
+    <div class="hero-card amber">
+      <div class="icon">🏆</div>
+      <div class="label">Partido com Mais Votos</div>
+      <div class="name">Fed. Brasil da Esperança</div>
+      <div class="votes">94.582</div>
+      <div class="sub">PT · PC do B · PV (votos nominais + legenda)</div>
+      <div class="party-chip">13 · PT &nbsp;|&nbsp; 43 · PV &nbsp;|&nbsp; 65 · PC DO B</div>
+    </div>
+
+  </div>
+
+  <!-- ── VOTOS POR PARTIDO ── -->
+  <p class="section-title">Votos por Partido / Federação — Vereador</p>
+
+  <div class="search-section" style="padding:24px;">
+    <div class="party-bars" id="partyBars"></div>
+  </div>
+
+  <!-- ── CANDIDATOS MONITORADOS ── -->
+  <p class="section-title">Candidatos Monitorados</p>
+
+  <div class="candidates-grid">
+
+    <!-- Inácio Henrique Carvalho -->
+    <div class="cand-card">
+      <div class="cand-header">
+        <div class="cand-name">Inácio Henrique Carvalho</div>
+        <div class="status-badge suplente">⚡ 1º Suplente</div>
+      </div>
+      <div class="cand-meta">
+        <div class="meta-pill">Nº <span>13789</span></div>
+        <div class="meta-pill">Partido <span>PT</span></div>
+        <div class="meta-pill">Fed. <span>Brasil da Esperança</span></div>
+      </div>
+      <div class="cand-votes-row">
+        <div class="cand-votes-num">5.237</div>
+        <div class="cand-votes-label">votos computados</div>
+      </div>
+    </div>
+
+    <!-- Evandro Tajra Hidd Filho -->
+    <div class="cand-card">
+      <div class="cand-header">
+        <div class="cand-name">Evandro Tajra Hidd Filho</div>
+        <div class="status-badge suplente">⚡ 2º Suplente</div>
+      </div>
+      <div class="cand-meta">
+        <div class="meta-pill">Nº <span>12345</span></div>
+        <div class="meta-pill">Partido <span>PDT</span></div>
+      </div>
+      <div class="cand-votes-row">
+        <div class="cand-votes-num">3.923</div>
+        <div class="cand-votes-label">votos computados</div>
+      </div>
+    </div>
+
+    <!-- Dr Luiz Lobão -->
+    <div class="cand-card">
+      <div class="cand-header">
+        <div class="cand-name">Dr Luiz Lobão</div>
+        <div class="status-badge suplente">⚡ 3º Suplente</div>
+      </div>
+      <div class="cand-meta">
+        <div class="meta-pill">Nº <span>15690</span></div>
+        <div class="meta-pill">Partido <span>MDB</span></div>
+      </div>
+      <div class="cand-votes-row">
+        <div class="cand-votes-num">3.167</div>
+        <div class="cand-votes-label">votos computados</div>
+      </div>
+    </div>
+
+    <!-- Pedro Fernandes Leite -->
+    <div class="cand-card">
+      <div class="cand-header">
+        <div class="cand-name">Pedro Fernandes Leite</div>
+        <div class="status-badge suplente">⚡ 4º Suplente</div>
+      </div>
+      <div class="cand-meta">
+        <div class="meta-pill">Nº <span>40234</span></div>
+        <div class="meta-pill">Partido <span>PSB</span></div>
+      </div>
+      <div class="cand-votes-row">
+        <div class="cand-votes-num">1.800</div>
+        <div class="cand-votes-label">votos computados</div>
+      </div>
+    </div>
+
+    <!-- Marcos Aurélio Alves Monteiro -->
+    <div class="cand-card">
+      <div class="cand-header">
+        <div class="cand-name">Marcos Aurélio Alves Monteiro</div>
+        <div class="status-badge suplente">⚡ 11º Suplente</div>
+      </div>
+      <div class="cand-meta">
+        <div class="meta-pill">Nº <span>40000</span></div>
+        <div class="meta-pill">Partido <span>PSB</span></div>
+      </div>
+      <div class="cand-votes-row">
+        <div class="cand-votes-num">1.132</div>
+        <div class="cand-votes-label">votos computados</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── BUSCAR VEREADOR ── -->
+  <p class="section-title">Buscar Candidato a Vereador</p>
+
+  <div class="search-section">
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Digite o nome ou número do candidato…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <div id="searchResults">
+      <div class="search-hint">Digite ao menos 2 caracteres para pesquisar entre os <strong>346 candidatos</strong> a vereador.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Fonte: Tribunal Regional Eleitoral do Piauí · Relatório de Resultado da Totalização · Eleições Municipais 2024 · 1º Turno
+</footer>
+
+<script>
+// ── DADOS ──────────────────────────────────────────────────────────────────
+
+const PARTY_DATA = [
+  { label: 'Fed. Brasil da Esperança (PT/PCdoB/PV)', sigla:'PT/PCdoB/PV', votes: 94582 },
+  { label: 'PRD',          sigla: 'PRD',           votes: 59202 },
+  { label: 'PDT',          sigla: 'PDT',           votes: 46837 },
+  { label: 'MDB',          sigla: 'MDB',           votes: 44020 },
+  { label: 'PP',           sigla: 'PP',            votes: 39902 },
+  { label: 'PSD',          sigla: 'PSD',           votes: 27271 },
+  { label: 'PSB',          sigla: 'PSB',           votes: 27092 },
+  { label: 'UNIÃO',        sigla: 'UNIÃO',         votes: 23076 },
+  { label: 'AVANTE',       sigla: 'AVANTE',        votes: 21296 },
+  { label: 'PODEMOS',      sigla: 'PODE',          votes: 20366 },
+  { label: 'SOLIDARIEDADE',sigla: 'SOLID.',        votes: 20205 },
+  { label: 'PL',           sigla: 'PL',            votes: 18210 },
+  { label: 'REPUBLICANOS', sigla: 'REP.',          votes: 14132 },
+  { label: 'AGIR',         sigla: 'AGIR',          votes: 3731  },
+  { label: 'PSOL/REDE',    sigla: 'PSOL/REDE',     votes: 2796  },
+  { label: 'NOVO',         sigla: 'NOVO',          votes: 1808  },
+  { label: 'PSDB/CIDADANIA',sigla:'PSDB/CID.',     votes: 1849  },
+  { label: 'DC',           sigla: 'DC',            votes: 843   },
+  { label: 'PSTU',         sigla: 'PSTU',          votes: 324   },
+  { label: 'UP',           sigla: 'UP',            votes: 303   },
+];
+
+const CANDIDATES = [
+  { num:'55000', name:'Eduardo da Silva Oliveira',              party:'PSD',            votes:9233,  status:'Eleito por QP' },
+  { num:'25123', name:'Bruno Galisa Vilarinho Soares',          party:'PRD',            votes:7992,  status:'Eleito por QP' },
+  { num:'12123', name:'Enzo Samuel Alencar Silva',              party:'PDT',            votes:7944,  status:'Eleito por QP' },
+  { num:'15110', name:'Daniel Araujo de Carvalho',              party:'MDB',            votes:7894,  status:'Eleito por QP' },
+  { num:'25111', name:'João Victor Alves da Silva',             party:'PRD',            votes:7600,  status:'Eleito por QP' },
+  { num:'25888', name:'José Roncalli Costa Paulo Filho',        party:'PRD',            votes:6772,  status:'Eleito por QP' },
+  { num:'10000', name:'Ana Flávia Teixeira Fidelis',            party:'REPUBLICANOS',   votes:6756,  status:'Eleito por média' },
+  { num:'13223', name:'Joaquim Silvio Caldas Filho',            party:'PT',             votes:6641,  status:'Eleito por QP' },
+  { num:'77888', name:'Fernanda Gabrielly Costa Gomes',         party:'SOLIDARIEDADE',  votes:6517,  status:'Eleito por QP' },
+  { num:'13222', name:'Gustavo Cromwell de Carvalho Pacífico',  party:'PT',             votes:6444,  status:'Eleito por QP' },
+  { num:'13555', name:'José Venâncio Cardoso Neto',             party:'PT',             votes:6318,  status:'Eleito por QP' },
+  { num:'13111', name:'Deolindo Moura Neto',                    party:'PT',             votes:6155,  status:'Eleito por QP' },
+  { num:'12888', name:'Carlos José Ribeiro Silva',              party:'PDT',            votes:6141,  status:'Eleito por QP' },
+  { num:'15789', name:'Jose Gomes da Silva Neto',               party:'MDB',            votes:6056,  status:'Eleito por QP' },
+  { num:'25678', name:'Valdemir Sivirino Virgino',              party:'PRD',            votes:6052,  status:'Eleito por média' },
+  { num:'11000', name:'Ismael do Nascimento Silva',             party:'PP',             votes:5866,  status:'Eleito por QP' },
+  { num:'13333', name:'Elzuila Alves Calisto',                  party:'PT',             votes:5863,  status:'Eleito por QP' },
+  { num:'11888', name:'Petrus Evelyn Martins',                  party:'PP',             votes:5848,  status:'Eleito por QP' },
+  { num:'25000', name:'Alan Brandão dos Santos Sousa',          party:'PRD',            votes:5797,  status:'1º Suplente' },
+  { num:'70123', name:'James Guerra Junior',                    party:'AVANTE',         votes:5754,  status:'Eleito por QP' },
+  { num:'13123', name:'João de Deus Pereira',                   party:'PT',             votes:5693,  status:'Eleito por média' },
+  { num:'22345', name:'Luis André de Arruda Mont Alverde',      party:'PL',             votes:5631,  status:'Eleito por QP' },
+  { num:'22222', name:'Leonardo Eulalio Araujo Lima',           party:'PL',             votes:5516,  status:'1º Suplente' },
+  { num:'25190', name:'Roberval Azevedo Queiroz',               party:'PRD',            votes:5387,  status:'2º Suplente' },
+  { num:'44123', name:'Victor Samuel Alves Alencar',            party:'UNIÃO',          votes:5379,  status:'Eleito por QP' },
+  { num:'13456', name:'Edilberto Borges de Oliveira',           party:'PT',             votes:5374,  status:'Eleito por média' },
+  { num:'13789', name:'Inácio Henrique Carvalho',               party:'PT',             votes:5237,  status:'1º Suplente' },
+  { num:'13369', name:'Valdiné Pires de Sousa',                 party:'PT',             votes:5050,  status:'2º Suplente' },
+  { num:'43333', name:'Caio Lustosa Bucar',                     party:'PV',             votes:4920,  status:'3º Suplente' },
+  { num:'13000', name:'Guilherme Henrique Mendonça Xavier de Oliveira', party:'PT',     votes:4893,  status:'4º Suplente' },
+  { num:'43123', name:'Manoel Bezerra da Silva Neto',           party:'PV',             votes:4762,  status:'5º Suplente' },
+  { num:'55456', name:'José Gomes da Silva Filho',              party:'PSD',            votes:4740,  status:'Eleito por média' },
+  { num:'15456', name:'Lucy de Farias Carvalho Soares',         party:'MDB',            votes:4633,  status:'Eleito por média' },
+  { num:'11111', name:'Aluísio Parentes Sampaio Neto',          party:'PP',             votes:4603,  status:'Eleito por média' },
+  { num:'25555', name:'Renato Pires Berger',                    party:'PRD',            votes:4388,  status:'3º Suplente' },
+  { num:'13567', name:'Cicero Magalhães Oliveira',              party:'PT',             votes:4249,  status:'6º Suplente' },
+  { num:'12333', name:'Fernando Eduardo Sousa de Lima Santos',  party:'PDT',            votes:4209,  status:'Eleito por média' },
+  { num:'15678', name:'Teresinha de Sousa Medeiros Santos',     party:'MDB',            votes:4206,  status:'1º Suplente' },
+  { num:'25741', name:'Maria das Graças da Silva Amorim',       party:'PRD',            votes:4191,  status:'4º Suplente' },
+  { num:'55555', name:'Vinicio Rondinelle Ferreira Magalhães',  party:'PSD',            votes:4182,  status:'1º Suplente' },
+  { num:'12321', name:'Francimar Alves de Macedo Junior',       party:'PDT',            votes:4017,  status:'1º Suplente' },
+  { num:'13444', name:'Pollyanna Keccy Vieira da Rocha Moura',  party:'PT',             votes:3989,  status:'7º Suplente' },
+  { num:'12345', name:'Evandro Tajra Hidd Filho',               party:'PDT',            votes:3923,  status:'2º Suplente' },
+  { num:'15680', name:'José Nito de Oliveira Sousa',            party:'MDB',            votes:3895,  status:'2º Suplente' },
+  { num:'11222', name:'Samantha Cavalca Sobreira Dutra',        party:'PP',             votes:3791,  status:'1º Suplente' },
+  { num:'11211', name:'Pedro Alcântara Carvalho do Nascimento', party:'PP',             votes:3519,  status:'2º Suplente' },
+  { num:'13131', name:'Décio Solano Nogueira',                  party:'PT',             votes:3416,  status:'8º Suplente' },
+  { num:'10123', name:'Thanandra Stefani Borges Lima Felix',    party:'REPUBLICANOS',   votes:3330,  status:'1º Suplente' },
+  { num:'25125', name:'Paulo Roberto de Oliveira Santos',       party:'PRD',            votes:3327,  status:'5º Suplente' },
+  { num:'15690', name:'Dr Luiz Lobão',                          party:'MDB',            votes:3167,  status:'3º Suplente' },
+  { num:'77456', name:'Scheyvan Xavier Lima',                   party:'SOLIDARIEDADE',  votes:3019,  status:'1º Suplente' },
+  { num:'20777', name:'Carpejanne Gomes da Costa',              party:'PODEMOS',        votes:3003,  status:'Eleito por QP' },
+  { num:'77800', name:'Enio Sergio Batista Portela',            party:'SOLIDARIEDADE',  votes:2957,  status:'2º Suplente' },
+  { num:'40111', name:'Tatiana Teixeira Medeiros',              party:'PSB',            votes:2925,  status:'Eleito por QP' },
+  { num:'12369', name:'John Wallace de Sousa',                  party:'PDT',            votes:2764,  status:'3º Suplente' },
+  { num:'11444', name:'Elmano Fórrer de Almeida',               party:'PP',             votes:2682,  status:'3º Suplente' },
+  { num:'12258', name:'Nilson Cavalcante',                      party:'PDT',            votes:2570,  status:'4º Suplente' },
+  { num:'55200', name:'Fernando José Antão Machado',            party:'PSD',            votes:2438,  status:'2º Suplente' },
+  { num:'25789', name:'Marcio Allan Cavalcante Moreira',        party:'PRD',            votes:2359,  status:'6º Suplente' },
+  { num:'15333', name:'Paulo Roberto Bezerra de Oliveira',      party:'MDB',            votes:2288,  status:'4º Suplente' },
+  { num:'11511', name:'João José Ferreira Silva',               party:'PP',             votes:2283,  status:'4º Suplente' },
+  { num:'40333', name:'Leândidas Freire Silva Júnior',          party:'PSB',            votes:2262,  status:'1º Suplente' },
+  { num:'44444', name:'Geraldo Jarques Pereira Filho',          party:'UNIÃO',          votes:2246,  status:'1º Suplente' },
+  { num:'15222', name:'Marco Aurelio Maia',                     party:'MDB',            votes:2213,  status:'5º Suplente' },
+  { num:'40789', name:'Celso Henrique Barbosa Lima',            party:'PSB',            votes:2094,  status:'2º Suplente' },
+  { num:'25001', name:'Thiago Gomes Duarte',                    party:'PRD',            votes:2061,  status:'7º Suplente' },
+  { num:'40678', name:'Nilson Antonio Coelho de Almeida Filho', party:'PSB',            votes:2050,  status:'3º Suplente' },
+  { num:'11233', name:'Eduardo Rodrigues da Silva',             party:'PP',             votes:1984,  status:'5º Suplente' },
+  { num:'44456', name:'Lazaro Rogerio Carvalho Soares',         party:'UNIÃO',          votes:1932,  status:'2º Suplente' },
+  { num:'12122', name:'Raissa Roxane Lima Firmeza Rocha',       party:'PDT',            votes:1917,  status:'5º Suplente' },
+  { num:'12456', name:'Samara Cristina Silva Pereira',          party:'PDT',            votes:1901,  status:'6º Suplente' },
+  { num:'11122', name:'Daniel Pereira da Silva Monteiro Rosa',  party:'PP',             votes:1869,  status:'6º Suplente' },
+  { num:'15101', name:'Francisco de Assis Vieira da Silva',     party:'MDB',            votes:1869,  status:'6º Suplente' },
+  { num:'40234', name:'Pedro Fernandes Leite',                  party:'PSB',            votes:1800,  status:'4º Suplente' },
+  { num:'12111', name:'Carlos Alberto da Costa Araujo Netto',   party:'PDT',            votes:1797,  status:'7º Suplente' },
+  { num:'13678', name:'Francisca Marina de Moura Costa',        party:'PT',             votes:1797,  status:'9º Suplente' },
+  { num:'13013', name:'Iasminne Katrice Silva Gomes Barbosa',   party:'PT',             votes:1790,  status:'10º Suplente' },
+  { num:'20888', name:'Evilásio Rodrigues de Oliveira Cortez',  party:'PODEMOS',        votes:1720,  status:'1º Suplente' },
+  { num:'40222', name:'Rafael Machado',                         party:'PSB',            votes:1671,  status:'5º Suplente' },
+  { num:'40258', name:'Antonio Francisco Luz Neto',             party:'PSB',            votes:1600,  status:'6º Suplente' },
+  { num:'40100', name:'Abdias Lima de Queiros Filho',           party:'PSB',            votes:1576,  status:'7º Suplente' },
+  { num:'20789', name:'Antonio Jose dos Santos da Mata',        party:'PODEMOS',        votes:1494,  status:'2º Suplente' },
+  { num:'10456', name:'Jonatas Miranda da Silva',               party:'REPUBLICANOS',   votes:1465,  status:'2º Suplente' },
+  { num:'20123', name:'Evaldo Lucas do Nascimento',             party:'PODEMOS',        votes:1420,  status:'3º Suplente' },
+  { num:'40113', name:'Marlenildes Lima da Silva',              party:'PSB',            votes:1417,  status:'8º Suplente' },
+  { num:'20190', name:'Marcio Wendell Gomes Marinho',           party:'PODEMOS',        votes:1388,  status:'4º Suplente' },
+  { num:'20200', name:'Etniel Rodrigues do Monte Anchieta',     party:'PODEMOS',        votes:1382,  status:'5º Suplente' },
+  { num:'12222', name:'Floro Mauel Almeida Probo',              party:'PDT',            votes:1377,  status:'8º Suplente' },
+  { num:'12145', name:'Francisco Canindé Dias Alves',           party:'PDT',            votes:1353,  status:'9º Suplente' },
+  { num:'15123', name:'Jose da Luz Silva',                      party:'MDB',            votes:1332,  status:'7º Suplente' },
+  { num:'44000', name:'Paulo da Silva Lopes',                   party:'UNIÃO',          votes:1315,  status:'3º Suplente' },
+  { num:'70321', name:'Rafael do Nascimento Silva',             party:'AVANTE',         votes:1304,  status:'1º Suplente' },
+  { num:'44033', name:'Samuel Robson Moreira Rêgo',             party:'UNIÃO',          votes:1282,  status:'4º Suplente' },
+  { num:'65123', name:'Cássio de Sousa Borges',                 party:'PCdoB',          votes:1281,  status:'11º Suplente' },
+  { num:'40777', name:'Francisco Roberto Madeira Pinto',        party:'PSB',            votes:1249,  status:'9º Suplente' },
+  { num:'77789', name:'Eduardo Felipe Fernandes Moreira',       party:'SOLIDARIEDADE',  votes:1240,  status:'4º Suplente' },
+  { num:'40040', name:'Erick Riccely Pereira do Ó',            party:'PSB',            votes:1217,  status:'10º Suplente' },
+  { num:'13999', name:'Flaviano Alves Campos',                  party:'PT',             votes:1174,  status:'12º Suplente' },
+  { num:'22111', name:'Gessy Karla Lima Borges',                party:'PL',             votes:1170,  status:'2º Suplente' },
+  { num:'20222', name:'Francisco das Chagas da Silva',          party:'PODEMOS',        votes:1166,  status:'6º Suplente' },
+  { num:'12777', name:'Antonio José da Paz Neto',               party:'PDT',            votes:1135,  status:'10º Suplente' },
+  { num:'40000', name:'Marcos Aurélio Alves Monteiro',          party:'PSB',            votes:1132,  status:'11º Suplente' },
+  { num:'70234', name:'Rosangela Vasconcelos de Brito Cunha',   party:'AVANTE',         votes:1125,  status:'2º Suplente' },
+  { num:'40555', name:'Eduardo França de Aguiar',               party:'PSB',            votes:1111,  status:'12º Suplente' },
+  { num:'55123', name:'João Henrique Ferreira de Alencar Pires Rebelo', party:'PSD',   votes:1096,  status:'3º Suplente' },
+  { num:'70789', name:'José Freire da Silva Filho',             party:'AVANTE',         votes:1095,  status:'3º Suplente' },
+  { num:'55678', name:'Thiago Soares Nunes',                    party:'PSD',            votes:1093,  status:'4º Suplente' },
+  { num:'20100', name:'Francisco das Chagas Oliveira Silva',    party:'PODEMOS',        votes:1052,  status:'7º Suplente' },
+  { num:'13777', name:'Fabíola de Azevedo Lemos',               party:'PT',             votes:1051,  status:'13º Suplente' },
+  { num:'70125', name:'Sérgio Henrique de Sousa Lopes',         party:'AVANTE',         votes:1041,  status:'4º Suplente' },
+  { num:'13331', name:'Lucilene Ferreira de Sousa',             party:'PT',             votes:1006,  status:'14º Suplente' },
+  { num:'20555', name:'Franklin Batista de Sousa',              party:'PODEMOS',        votes:981,   status:'8º Suplente' },
+];
+
+// ── BUILD PARTY BAR CHART ──────────────────────────────────────────────────
+
+function fmtNum(n) { return n.toLocaleString('pt-BR'); }
+
+const partyBarsEl = document.getElementById('partyBars');
+const maxVotes = PARTY_DATA[0].votes;
+const total = PARTY_DATA.reduce((s,p) => s + p.votes, 0);
+
+PARTY_DATA.sort((a,b) => b.votes - a.votes).forEach((p, i) => {
+  const pct = ((p.votes / total) * 100).toFixed(1);
+  const barW = (p.votes / maxVotes * 100).toFixed(1);
+  const isTop = i === 0;
+
+  const row = document.createElement('div');
+  row.className = 'party-row';
+  row.innerHTML = `
+    <div class="party-name">${p.sigla}</div>
+    <div class="bar-wrap">
+      <div class="bar-fill${isTop ? ' top' : ''}" style="width:${barW}%"></div>
+    </div>
+    <div class="party-votes">${fmtNum(p.votes)}</div>
+    <div class="party-pct">${pct}%</div>
+  `;
+  partyBarsEl.appendChild(row);
+});
+
+// ── SEARCH ────────────────────────────────────────────────────────────────
+
+const searchInput   = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+
+function isEleito(status) {
+  return status.toLowerCase().startsWith('eleito');
+}
+
+function renderResults(query) {
+  const q = query.trim().toLowerCase();
+
+  if (q.length < 2) {
+    searchResults.innerHTML = '<div class="search-hint">Digite ao menos 2 caracteres para pesquisar entre os <strong>346 candidatos</strong> a vereador.</div>';
+    return;
+  }
+
+  const hits = CANDIDATES.filter(c =>
+    c.name.toLowerCase().includes(q) ||
+    c.num.includes(q) ||
+    c.party.toLowerCase().includes(q)
+  );
+
+  if (hits.length === 0) {
+    searchResults.innerHTML = '<div class="search-empty">Nenhum candidato encontrado para "<strong>' + query + '</strong>".</div>';
+    return;
+  }
+
+  searchResults.innerHTML = hits.slice(0, 30).map(c => {
+    const eleito = isEleito(c.status);
+    const badge = eleito
+      ? `<div class="status-badge eleito">✓ ${highlight(c.status, q)}</div>`
+      : `<div class="status-badge suplente">⚡ ${highlight(c.status, q)}</div>`;
+
+    return `
+      <div class="search-result-item">
+        <div class="sr-left">
+          <div class="sr-num">${highlight(c.num, q)} · ${highlight(c.party, q)}</div>
+          <div class="sr-name">${highlight(c.name, q)}</div>
+        </div>
+        <div class="sr-right">
+          ${badge}
+          <div class="sr-votes">${fmtNum(c.votes)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  if (hits.length > 30) {
+    searchResults.innerHTML += `<div class="search-hint" style="margin-top:8px">Mostrando 30 de ${hits.length} resultados. Refine a busca para ver mais.</div>`;
+  }
+}
+
+searchInput.addEventListener('input', () => renderResults(searchInput.value));
+</script>
+
+</body>
+</html>
